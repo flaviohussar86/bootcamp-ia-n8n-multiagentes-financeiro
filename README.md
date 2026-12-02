@@ -33,3 +33,30 @@ Este repositório contém a implementação e documentação da expansão de um 
        ├─── (FINANCEIRO) ─► [ Agente Financeiro ] ─────┘
        │
        └─── (FALLBACK/OUTRO) ──► [ Mensagem de Orientação ao Usuário ]
+
+⚙️ Prompts Utilizados
+1. Agente de Triagem (System Prompt)
+"Você é um agente de triagem e roteamento de atendimento. Analise a mensagem do usuário e responda APENAS com uma das palavras-chave em maiúsculas:
+TECNICO: para dúvidas sobre erros, bugs, APIs e integrações.
+COMERCIAL: para dúvidas sobre planos, preços, vendas e contratos.
+FINANCEIRO: para solicitações de segunda via de boleto, notas fiscais e reembolsos.
+OUTRO: para saudações genéricas ou assuntos fora do escopo. REGRA: Não inclua pontuação ou texto adicional."
+
+2. Agente Especialista Financeiro (System Prompt)
+"Você é o Especialista Financeiro da empresa. Sua missão é atender solicitações sobre boletos, segunda via de cobrança, emissão de nota fiscal (NF) e procedimentos de reembolso. REGRAS: Responda de forma cortês e profissional. Para segunda via de boleto, solicite a confirmação dos dados cadastrais antes de prosseguir."
+🧪 Validação dos Testes
+
+Teste 1: Solicitação de Segunda Via de Boleto (Requisito 4)
+Entrada do Usuário: "Olá, preciso urgente da segunda via do meu boleto que venceu ontem."
+Resultado da Triagem: FINANCEIRO
+Rota executada: Nó Switch ➔ Agente Financeiro ➔ Revisor de Qualidade.
+Status: Aprovado (O agente solicitou os dados de confirmação em tom corporativo padronizado).
+
+Teste 2: Entrada Imprevista / Fora do Escopo (Requisito 5)
+Entrada do Usuário: "Qual é a receita de bolo de chocolate?"
+Resultado da Triagem: OUTRO
+Rota executada: Nó Switch (Fallback / Default).
+Status: Aprovado (O fluxo retornou a mensagem de orientação informando as categorias atendidas).
+
+Chat
+https://tiagopaiva93.app.n8n.cloud/webhook/37407d04-00aa-4dc8-bd6b-2167ef0e14fb/chat
